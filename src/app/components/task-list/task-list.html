@@ -1,0 +1,46 @@
+<div class="task-list-container">
+  <div class="task-stats" *ngIf="store.todos()">
+    <div class="stat-item">
+      <span class="stat-number">{{ store.totalTodos() }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ store.activeTodos() }}</span>
+      <span class="stat-label">Active</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ store.completedTodos() }}</span>
+      <span class="stat-label">Completed</span>
+    </div>
+  </div>
+
+  <div class="task-actions" *ngIf="store.todos()">
+    <button 
+      class="clear-completed-btn"
+      [disabled]="store.completedTodos() === 0"
+      (click)="onClearCompleted()">
+      <i class="fas fa-trash"></i>
+      Clear Completed ({{ store.completedTodos() }})
+    </button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="store.loading()">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span>Loading tasks...</span>
+  </div>
+
+  <div class="tasks-container" *ngIf="!store.loading()">
+    <div class="empty-state" *ngIf="store.totalTodos() === 0">
+      <i class="fas fa-clipboard-list"></i>
+      <h3>No tasks found</h3>
+      <p>Start by adding your first task above!</p>
+    </div>
+
+    <div class="task-list" *ngIf="store.totalTodos()! > 0">
+      <app-task-item
+        *ngFor="let task of store.filteredTodos(); trackBy: trackByTaskId"
+        [task]="task">
+      </app-task-item>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="task-filter">
+  <div class="filter-header">
+    <h3 class="filter-title">
+      <i class="fas fa-filter"></i>
+      Filter Tasks
+    </h3>
+  </div>
+
+  <div class="filter-options" *ngIf="store.filter()">
+    <button
+      *ngFor="let option of filterOptions"
+      class="filter-btn"
+      [class.active]="isFilterActive(option.value, store.filter())"
+      (click)="onFilterChange(option.value)"
+      [title]="option.description">
+      <div class="filter-icon">
+        <i [class]="option.icon"></i>
+      </div>
+      <div class="filter-content">
+        <span class="filter-label">{{ option.label }}</span>
+        <span class="filter-description">{{ option.description }}</span>
+      </div>
+    </button>
+  </div>
+
+  <div class="current-filter-info" *ngIf="store.filter()">
+    <div class="info-content">
+      <i class="fas fa-eye"></i>
+      <span>Showing: <strong>{{ getCurrentFilterLabel(store.filter()) }}</strong></span>
+    </div>
+  </div>
+</div>

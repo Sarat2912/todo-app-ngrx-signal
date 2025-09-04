@@ -1,0 +1,68 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form" novalidate>
+  <div class="form-group">
+    <label for="title" class="form-label">
+      <i class="fas fa-heading"></i>
+      Task Title *
+    </label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      class="form-input"
+      [class.error]="isFieldInvalid('title')"
+      placeholder="Enter task title..."
+      autocomplete="off">
+    <div class="error-message" *ngIf="getFieldError('title')">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ getFieldError('title') }}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description" class="form-label">
+      <i class="fas fa-align-left"></i>
+      Description
+    </label>
+    <textarea
+      id="description"
+      formControlName="description"
+      class="form-textarea"
+      [class.error]="isFieldInvalid('description')"
+      placeholder="Enter task description (optional)..."
+      rows="3"></textarea>
+    <div class="error-message" *ngIf="getFieldError('description')">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ getFieldError('description') }}
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="taskForm.invalid || store.loading()"
+      [class.loading]="store.loading()">
+      <span *ngIf="!(store.loading())">
+        <i class="fas fa-plus"></i>
+        Add Task
+      </span>
+      <span *ngIf="store.loading()">
+        <i class="fas fa-spinner fa-spin"></i>
+        Adding...
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="reset-btn"
+      (click)="taskForm.reset()"
+      [disabled]="store.loading()">
+      <i class="fas fa-undo"></i>
+      Reset
+    </button>
+  </div>
+
+  <div class="form-info">
+    <p><i class="fas fa-info-circle"></i> Fields marked with * are required</p>
+  </div>
+</form>

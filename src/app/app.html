@@ -1,0 +1,36 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <i class="fas fa-tasks"></i>
+        <h1>Todo Task Manager</h1>
+      </div>
+      <div class="header-image">
+        <img src="https://pixabay.com/get/g2dc7fb3a403daf3a9cab5126abcc0c88a321218545b8b655ecaf196d56aff78881790776021a617e6e85972bbeb0f196fdb48b312dfbee5df171ebfbdbf645d0_1280.jpg" 
+             alt="Task Management" 
+             class="hero-image">
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <section class="task-form-section">
+        <h2>Add New Task</h2>
+        <app-task-form></app-task-form>
+      </section>
+
+      <section class="task-management-section">
+        <div class="section-header">
+          <h2>Your Tasks</h2>
+          <app-task-filter></app-task-filter>
+        </div>
+        <app-task-list></app-task-list>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2025 Todo Task Manager. Built with Angular 18 & NgRx.</p>
+  </footer>
+</div>
